@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>富士山登山しおり — 7月17日〜18日</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0a;
+    color: #e8e8e8;
+    font-family: 'Noto Sans JP', sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.42) contrast(1.15);
+  }
+  .hero-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 32px 24px 40px;
+    border-top: 1px solid #fff2;
+  }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .hero-subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ccc;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #666;
+  }
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-meta span::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 1px;
+    background: #444;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    z-index: 2;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: #444;
+    writing-mode: vertical-rl;
+  }
+
+  /* PHOTO DIVIDER */
+  .photo-divider {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+  .photo-divider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.38) grayscale(0.4) contrast(1.2);
+  }
+  .photo-divider .caption {
+    position: absolute;
+    bottom: 14px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: #555;
+  }
+  .photo-divider .label-over {
+    position: absolute;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .photo-divider .label-ja {
+    position: absolute;
+    bottom: 14px;
+    left: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #888;
+  }
+
+  /* SECTION */
+  section {
+    padding: 40px 24px;
+    border-bottom: 1px solid #161616;
+  }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: #444;
+    margin-bottom: 4px;
+  }
+  .section-heading {
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin-bottom: 28px;
+    line-height: 1.3;
+    border-left: 2px solid #333;
+    padding-left: 14px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: #0d0d0d;
+    padding: 16px 10px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: #fff;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: #444;
+    margin-top: 5px;
+  }
+
+  .info-grid {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.08em;
+    line-height: 2.2;
+  }
+  .info-grid span { color: #777; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #2a2a2a 10%, #2a2a2a 90%, transparent);
+  }
+  .timeline-item {
+    display: flex;
+    margin-bottom: 26px;
+    position: relative;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-time {
+    width: 56px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    padding-top: 2px;
+    text-align: right;
+    padding-right: 14px;
+    line-height: 1.4;
+  }
+  .timeline-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #222;
+    border: 1px solid #444;
+    flex-shrink: 0;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-dot.highlight {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 0 0 4px #1e1e1e;
+  }
+  .timeline-content {
+    padding-left: 14px;
+    flex: 1;
+  }
+  .timeline-tag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: #444;
+    border: 1px solid #222;
+    padding: 1px 7px;
+    margin-bottom: 5px;
+  }
+  .timeline-tag.gold { border-color: #7a6a3a; color: #a08840; }
+  .timeline-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ddd;
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+  .timeline-title.highlight { color: #fff; }
+  .timeline-sub {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.05em;
+  }
+
+  /* GEAR GRID */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #161616;
+    border: 1px solid #161616;
+  }
+  .gear-item {
+    background: #0c0c0c;
+    padding: 13px 14px;
+    font-size: 12px;
+    color: #bbb;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gear-item.checked {
+    background: #0a0a0a;
+  }
+  .gear-item.checked .gear-label {
+    color: #3a3a3a;
+    text-decoration: line-through;
+    text-decoration-color: #333;
+  }
+  .gear-label { flex: 1; }
+  .gear-note {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: #333;
+    margin: 20px 0 8px;
+  }
+
+  /* COMFORT LIST */
+  .comfort-list {
+    border: 1px solid #161616;
+  }
+  .comfort-item {
+    padding: 13px 16px;
+    border-bottom: 1px solid #111;
+    font-size: 12px;
+    color: #777;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .comfort-item:last-child { border-bottom: none; }
+  .comfort-item.checked {
+    background: #070707;
+  }
+  .comfort-item.checked .comfort-label {
+    color: #2e2e2e;
+    text-decoration: line-through;
+    text-decoration-color: #2a2a2a;
+  }
+  .comfort-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: #2a2a2a;
+    width: 22px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .comfort-label { flex: 1; }
+
+  /* CHECKBOX */
+  .chk {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #2e2e2e;
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .chk svg {
+    display: none;
+    width: 11px;
+    height: 11px;
+  }
+  .checked .chk {
+    border-color: #555;
+    background: #1e1e1e;
+  }
+  .checked .chk svg { display: block; }
+
+  /* PHOTO STRIP */
+  .photo-strip {
+    display: flex;
+    gap: 2px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .photo-strip img {
+    flex: 1;
+    height: 110px;
+    object-fit: cover;
+    filter: grayscale(0.6) brightness(0.55) contrast(1.2);
+  }
+
+  /* FOOTER */
+  .footer-photo {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+  }
+  .footer-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.28) grayscale(0.5) contrast(1.3);
+  }
+  .footer-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+  }
+  .footer-big {
+    font-weight: 700;
+    font-size: 34px;
+    color: #fff;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .footer-small {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: #444;
+  }
+  .footer-bar {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #161616;
+  }
+  .footer-bar span {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: #2a2a2a;
+  }
+
+  .rule {
+    width: 28px;
+    height: 1px;
+    background: #2a2a2a;
+    margin: 10px 0 24px;
+  }
+  .night-bg { background: #060606; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <img
+    src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=900&q=85"
+    alt="富士山の夜明け">
+  <div class="hero-overlay">
+    <p class="hero-label">登山しおり — 2025年7月</p>
+    <h1 class="hero-title">MT.<br>FUJI</h1>
+    <p class="hero-subtitle">富士山</p>
+    <div class="hero-meta">
+      <span>標高 3,776m</span>
+      <span>7月17日〜18日</span>
+      <span>富士宮ルート</span>
+    </div>
+  </div>
+  <p class="scroll-hint">SCROLL</p>
+</div>
+
+<!-- DATA -->
+<section>
+  <p class="section-eyebrow">EXPEDITION DATA</p>
+  <div class="rule"></div>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val">3776</div>
+      <div class="stat-label">標高（ｍ）</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">2</div>
+      <div class="stat-label">泊数</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">4:30</div>
+      <div class="stat-label">ご来光</div>
+    </div>
+  </div>
+  <div class="info-grid">
+    ルート　　<span>富士宮口五合目ルート</span><br>
+    宿泊地　　<span>御来光山荘</span><br>
+    山頂　　　<span>剣ヶ峰（最高地点）</span>
+  </div>
+</section>
+
+<!-- PHOTO DIVIDER DAY 1 -->
+<div class="photo-divider">
+  <img
+    src="https://images.unsplash.com/photo-1578637387939-43c525550085?w=900&q=80"
+    alt="富士山 五合目">
+  <div class="label-over">DAY 01</div>
+  <p class="label-ja">7月17日（金）— 入山</p>
+  <p class="caption">アプローチ・登山開始</p>
+</div>
+
+<!-- SCHEDULE DAY 1 -->
+<section>
+  <p class="section-eyebrow">SCHEDULE</p>
+  <h2 class="section-heading">1日目<br>アプローチ ＆ 登山</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">10:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">集合</div>
+        <p class="timeline-title">三島駅で合流</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:30<br>11:40</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">準備</div>
+        <p class="timeline-title">ランチ・買い出し</p>
+        <p class="timeline-sub">近くのコンビニで行動食・飲み物を調達</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">移動</div>
+        <p class="timeline-title">バス乗車</p>
+        <p class="timeline-sub">三島駅 → 富士宮口五合目</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">到着</div>
+        <p class="timeline-title">五合目到着・高度順応</p>
+        <p class="timeline-sub">ゆっくり体を慣らす（30分以上）</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:30</div>
+      <div class="timeline-dot highlight"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag gold">★ 出発</div>
+        <p class="timeline-title highlight">登山開始</p>
+        <p class="timeline-sub">富士宮口五合目 → 御来光山荘</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">20:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">宿泊</div>
+        <p class="timeline-title">御来光山荘 チェックイン</p>
+        <p class="timeline-sub">夕食・仮眠・深夜出発の準備</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=300&q=70&crop=entropy&fit=crop&h=110" alt="富士山">
+  <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=300&q=70&crop=entropy&fit=crop&h=110" alt="富士山ご来光">
+  <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300&q=70&crop=entropy&fit=crop&h=110" alt="富士山夜景">
+</div>
+
+<!-- PHOTO DIVIDER DAY 2 -->
+<div class="photo-divider">
+  <img
+    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80"
+    alt="富士山 ご来光">
+  <div class="label-over">DAY 02</div>
+  <p class="label-ja">7月18日（土）— 登頂 ＆ 下山</p>
+  <p class="caption">ご来光・山頂・下山</p>
+</div>
+
+<!-- SCHEDULE DAY 2 -->
+<section class="night-bg">
+  <p class="section-eyebrow">SCHEDULE</p>
+  <h2 class="section-heading">2日目<br>山頂 ＆ 下山</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">1:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">深夜出発</div>
+        <p class="timeline-title">山頂へ出発</p>
+        <p class="timeline-sub">ヘッドライト装着・防寒着フル装備</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">4:30</div>
+      <div class="timeline-dot highlight"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag gold">★ ご来光</div>
+        <p class="timeline-title highlight">日の出・ご来光</p>
+        <p class="timeline-sub">山頂付近で御来光を拝む</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">5:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">下山</div>
+        <p class="timeline-title">下山開始</p>
+        <p class="timeline-sub">足元に注意しながらゆっくり下る</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">8:30<br>9:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">到着</div>
+        <p class="timeline-title">富士宮口五合目 到着</p>
+        <p class="timeline-sub">休憩・着替え・荷物整理</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">移動</div>
+        <p class="timeline-title">五合目発のバス</p>
+        <p class="timeline-sub">五合目 → 三島駅</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-tag">帰着</div>
+        <p class="timeline-title">三島駅 到着</p>
+        <p class="timeline-sub">その後、温泉でお疲れさまでした！</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO DIVIDER GEAR -->
+<div class="photo-divider">
+  <img
+    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80"
+    alt="富士山 山道">
+  <div class="label-over">GEAR</div>
+  <p class="label-ja">持ち物リスト</p>
+  <p class="caption">装備・準備</p>
+</div>
+
+<!-- GEAR ESSENTIALS -->
+<section>
+  <p class="section-eyebrow">GEAR LIST</p>
+  <h2 class="section-heading">必須の持ち物</h2>
+
+  <div class="gear-grid">
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">レインウェア</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">防寒着</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">ヘッドライト</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">登山靴</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">現金</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">モバイルバッテリー</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">帽子・手袋</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">ティッシュ・ウェットティッシュ</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">ゴミ袋</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">保険証</span></div>
+  </div>
+
+  <p class="gear-note">★ 近くのコンビニで購入</p>
+  <div class="gear-grid">
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">飲み物</span></div>
+    <div class="gear-item" onclick="toggle(this)"><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="gear-label">行動食<br><span style="font-size:10px;color:#333">チョコ・羊羹・ナッツ・塩分系</span></span></div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP 2 -->
+<div class="photo-strip">
+  <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=300&q=70&crop=entropy&fit=crop&h=110" alt="富士山朝焼け">
+  <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=300&q=70&crop=top&fit=crop&h=110" alt="富士山山頂">
+  <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300&q=70&crop=bottom&fit=crop&h=110" alt="富士山夜景">
+</div>
+
+<!-- GEAR COMFORT -->
+<section>
+  <p class="section-eyebrow">GEAR LIST</p>
+  <h2 class="section-heading">あると快適な<br>持ち物</h2>
+
+  <div class="comfort-list">
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">01</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">トレッキングポール</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">02</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">サングラス</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">03</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">日焼け止め</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">04</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">着替えの靴下</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">05</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">ネックウォーマー</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">06</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">酸素缶（保険程度）</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">07</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">カイロ</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">08</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">耳栓（山小屋泊に便利）</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">09</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">ジップロック（ゴミ・スマホ保護）</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">10</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">小さいタオル</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">11</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">塩タブレット</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">12</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">ワセリン（靴擦れ予防）</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">13</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">小型救急セット</span></div>
+    <div class="comfort-item" onclick="toggle(this)"><span class="num">14</span><div class="chk"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#777" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="comfort-label">小さい歯磨きセット</span></div>
+  </div>
+</section>
+
+<!-- FOOTER PHOTO -->
+<div class="footer-photo">
+  <img
+    src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=900&q=85"
+    alt="富士山">
+  <div class="footer-text">
+    <p class="footer-big">一富士<br>二鷹<br>三茄子</p>
+    <p class="footer-small">富士山は、日本一の縁起物 — 3,776m — JULY 2025</p>
+  </div>
+</div>
+<div class="footer-bar">
+  <span>富士山登山しおり</span>
+  <span>2025.07.17 – 18</span>
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('checked');
+}
+</script>
+</body>
+</html>
